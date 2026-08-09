@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mukul's Prabhat Sabha</title>
+<meta name="description" content="Prabhat Sabha — morning aartis and bhajans, the way they play at the temple gate at dawn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#1a0f14; --kumkum:#a8283a; --marigold:#e8871e; --turmeric:#f4c95d; --whitewash:#fbe9d9;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{
+    font-family:'Mukta',sans-serif;
+    color:var(--whitewash);
+    overflow:hidden;
+    position:relative;
+    height:100vh;
+    width:100vw;
+  }
+  .scene{position:fixed; inset:0; z-index:0;}
+  .scene svg{display:block; width:100%; height:100%;}
+
+  .topbar{
+    position:fixed; top:0; left:0; right:0; z-index:3;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 26px;
+  }
+  .brand{
+    font-family:'Yatra One',cursive; font-size:20px; color:var(--whitewash);
+    text-shadow:0 2px 10px rgba(0,0,0,.5);
+  }
+  .topbar .links{display:flex; gap:16px;}
+  .topbar a{
+    width:36px;height:36px;border-radius:50%;
+    background:rgba(20,10,14,.45); backdrop-filter:blur(6px);
+    border:1px solid rgba(251,233,217,.25);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--whitewash); text-decoration:none; font-size:13px;
+  }
+
+  /* floating player */
+  .player{
+    position:fixed; left:50%; bottom:34px; transform:translateX(-50%);
+    z-index:4;
+    width:min(680px, 92vw);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(0,0,0,.45);
+  }
+  .player iframe{display:block; border:0;}
+
+  .status{
+    position:fixed; left:50%; bottom:12px; transform:translateX(-50%);
+    z-index:4; width:min(680px,92vw); text-align:center;
+    font-size:11px; opacity:.7; margin:0;
+  }
+  .status a{color:var(--turmeric);}
+
+  .fallback{
+    position:fixed; left:50%; bottom:200px; transform:translateX(-50%);
+    z-index:4; width:min(680px,92vw);
+    display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center;
+    font-size:11.5px; color:var(--whitewash); opacity:.85;
+  }
+  .fallback span{opacity:.7;}
+  .fallback a{color:var(--turmeric); text-decoration:underline;}
+
+  @media (max-width:560px){
+    .brand{font-size:16px;}
+  }  .hero-title{
+    position:fixed; top:50%; left:50%; transform:translate(-50%,-50%);
+    z-index:2; margin:0; text-align:center;
+    pointer-events:none;
+  }
+  .hero-title .main-line{
+    display:block;
+    font-family:'Yatra One',cursive;
+    font-size:clamp(34px,7vw,72px);
+    color:var(--turmeric);
+    text-shadow:0 4px 24px rgba(0,0,0,.55), 0 2px 0 rgba(0,0,0,.25);
+    white-space:nowrap;
+  }
+  .hero-title .sub-line{
+    display:block;
+    font-family:'Yatra One',cursive;
+    font-size:clamp(18px,3.2vw,32px);
+    color:var(--whitewash);
+    margin-top:6px;
+    text-shadow:0 3px 16px rgba(0,0,0,.5);
+  }
+  @media (max-width:560px){
+    .hero-title .main-line{font-size:clamp(24px,8vw,40px); white-space:normal; width:90vw;}
+  }  .pulse-glow{
+    position:fixed; inset:0; z-index:1; pointer-events:none;
+    background:radial-gradient(circle at 50% 65%, rgba(244,201,93,.35), rgba(232,135,30,.12) 45%, transparent 70%);
+    animation:bassPulse 1.1s ease-in-out infinite;
+    mix-blend-mode:screen;
+  }
+  @keyframes bassPulse{
+    0%,100%{opacity:.35; transform:scale(1);}
+    45%{opacity:.85; transform:scale(1.06);}
+    55%{opacity:.6; transform:scale(1.02);}
+  }
+</style>
+</head>
+<body>
+
+<div class="scene">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#241328"/>
+        <stop offset="35%" stop-color="#5a2438"/>
+        <stop offset="65%" stop-color="#c8592f"/>
+        <stop offset="100%" stop-color="#f2a53c"/>
+      </linearGradient>
+      <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff3cf"/>
+        <stop offset="55%" stop-color="#f7c65b"/>
+        <stop offset="100%" stop-color="#f7c65b" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#b23a3a"/>
+        <stop offset="100%" stop-color="#7a2230"/>
+      </linearGradient>
+    </defs>
+
+    <rect width="1600" height="900" fill="url(#sky)"/>
+    <circle cx="1180" cy="360" r="260" fill="url(#sun)"/>
+    <circle cx="1180" cy="360" r="95" fill="#fbe9a8"/>
+
+    <!-- distant hill -->
+    <path d="M0,560 Q400,480 800,540 T1600,520 L1600,900 L0,900 Z" fill="#3a1c30" opacity="0.55"/>
+
+    <!-- temple structure, right side -->
+    <g>
+      <rect x="980" y="360" width="620" height="540" fill="url(#wall)"/>
+      <path d="M1120,360 L1190,180 L1260,360 Z" fill="#8f2c34"/>
+      <path d="M1150,360 L1190,240 L1230,360 Z" fill="#a8384a"/>
+      <circle cx="1190" cy="185" r="10" fill="#f4c95d"/>
+      <rect x="1183" y="150" width="14" height="45" fill="#f4c95d"/>
+      <!-- pillars -->
+      <rect x="1000" y="420" width="26" height="480" fill="#8f2c34"/>
+      <rect x="1130" y="420" width="26" height="480" fill="#8f2c34"/>
+      <rect x="1260" y="420" width="26" height="480" fill="#8f2c34"/>
+      <rect x="1390" y="420" width="26" height="480" fill="#8f2c34"/>
+      <rect x="1520" y="420" width="26" height="480" fill="#8f2c34"/>
+      <rect x="990" y="400" width="566" height="24" fill="#5c1c26"/>
+      <!-- doorway glow -->
+      <rect x="1140" y="520" width="140" height="260" rx="70" fill="#f7c65b" opacity="0.85"/>
+      <rect x="1160" y="560" width="100" height="220" rx="50" fill="#fff3cf" opacity="0.5"/>
+    </g>
+
+    <!-- priest performing aarti -->
+    <g transform="translate(1075,690)">
+      <ellipse cx="0" cy="150" rx="46" ry="10" fill="#000" opacity="0.25"/>
+      <path d="M-34,150 C-34,60 -30,20 0,10 C30,20 34,60 34,150 Z" fill="#f4ede2"/>
+      <circle cx="0" cy="-20" r="26" fill="#c98a5e"/>
+      <path d="M-26,-30 Q0,-58 26,-30 L22,-14 Q0,-30 -22,-14 Z" fill="#d94b3b"/>
+      <path d="M18,0 Q52,-18 60,-52" stroke="#c98a5e" stroke-width="12" fill="none" stroke-linecap="round"/>
+      <circle cx="61" cy="-56" r="9" fill="#f4c95d"/>
+      <path d="M61,-64 q-3,-10 3,-16 q6,6 2,16 Z" fill="#f7c65b"/>
+    </g>
+
+    <!-- devotees seated, left -->
+    <g transform="translate(210,760)" opacity="0.92">
+      <ellipse cx="0" cy="46" rx="60" ry="10" fill="#000" opacity="0.2"/>
+      <path d="M-46,46 C-46,10 -30,-24 0,-24 C30,-24 46,10 46,46 Z" fill="#e7d3b0"/>
+      <circle cx="0" cy="-46" r="22" fill="#a9663f"/>
+    </g>
+    <g transform="translate(330,780)" opacity="0.92">
+      <ellipse cx="0" cy="40" rx="52" ry="9" fill="#000" opacity="0.2"/>
+      <path d="M-40,40 C-40,8 -26,-20 0,-20 C26,-20 40,8 40,40 Z" fill="#d9c7a3"/>
+      <circle cx="0" cy="-38" r="19" fill="#b8794e"/>
+      <path d="M-19,-44 Q0,-62 19,-44 L16,-32 Q0,-46 -16,-32 Z" fill="#3c5a6b"/>
+    </g>
+
+    <!-- flower cart -->
+    <g transform="translate(120,660)">
+      <rect x="-50" y="0" width="110" height="60" rx="6" fill="#8a5a34"/>
+      <circle cx="-50" cy="66" r="14" fill="#3a2a1c"/>
+      <circle cx="55" cy="66" r="14" fill="#3a2a1c"/>
+      <circle cx="-30" cy="-8" r="13" fill="#e8871e"/>
+      <circle cx="-5" cy="-14" r="15" fill="#f4c95d"/>
+      <circle cx="20" cy="-8" r="12" fill="#c9522f"/>
+      <circle cx="0" cy="-24" r="10" fill="#e8871e"/>
+    </g>
+
+    <!-- marigold garland strand -->
+    <g fill="#e8871e" opacity="0.9">
+      <circle cx="60" cy="40" r="9"/><circle cx="95" cy="34" r="9"/><circle cx="130" cy="42" r="9"/>
+      <circle cx="165" cy="36" r="9"/><circle cx="200" cy="46" r="9"/><circle cx="235" cy="38" r="9"/>
+    </g>
+
+    <!-- foreground shadow gradient for pill legibility -->
+    <rect x="0" y="700" width="1600" height="200" fill="#0c0508" opacity="0.35"/>
+  </svg>
+</div>
+
+<div class="pulse-glow"></div>
+
+<h1 class="hero-title"><span class="main-line">मुकुल की प्रभात सभा</span><span class="sub-line">जय श्री राम</span></h1>
+
+<div class="topbar">
+  <div></div>
+  <div class="links">
+    <a href="https://open.spotify.com/playlist/37i9dQZF1DWV6eas0o9JXU" target="_blank" rel="noopener" aria-label="Spotify">S</a>
+    <a href="https://music.youtube.com/search?q=morning%20aarti%20bhajan" target="_blank" rel="noopener" aria-label="YT Music">Y</a>
+  </div>
+</div>
+
+<div class="player">
+  <iframe id="spotifyEmbed"
+    src="https://open.spotify.com/embed/playlist/37i9dQZF1DWV6eas0o9JXU?utm_source=generator&theme=0"
+    width="100%" height="152" frameborder="0"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    loading="lazy"></iframe>
+</div>
+
+<p class="status" id="statusMsg">If this doesn't load, it means the page is still being viewed somewhere that blocks embeds — open the Netlify link directly in your browser.</p>
+
+<div class="fallback" id="fallback">
+  <span>listen directly:</span>
+  <a href="https://youtube.com/watch?v=NE3SWh9_vR4" target="_blank" rel="noopener">Om Jai Jagdish Hare</a>
+  <a href="https://youtube.com/watch?v=guNN2yztiwM" target="_blank" rel="noopener">Jai Ganesh Deva</a>
+  <a href="https://youtube.com/watch?v=Bk08JDML6Oo" target="_blank" rel="noopener">Hanuman Chalisa</a>
+  <a href="https://youtube.com/watch?v=KKVYq4UbEDY" target="_blank" rel="noopener">Gayatri Mantra</a>
+</div>
+
+</body>
+</html>
